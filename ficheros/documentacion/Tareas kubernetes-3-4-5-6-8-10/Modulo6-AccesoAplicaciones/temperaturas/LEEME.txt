@@ -1,0 +1,5 @@
+El pod busybox da problemas. Sustituirlo por:
+
+dnsutils
+
+kubectl exec -it dnsutils   - -   nslookup mariadb
