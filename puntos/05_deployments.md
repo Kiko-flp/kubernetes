@@ -4,7 +4,7 @@ Un **Deployment** gestiona de forma declarativa los **ReplicaSets** y los **Pods
 
 ## 5.1 Definición y despliegue de un Deployment
 
-Ejemplo de manifiesto en [nginx-deployment.yaml](../ficheros/nginx-deployment.yaml):
+Ejemplo de manifiesto en [nginx-deployment.yaml](../ficheros/05_deployments/nginx-deployment.yaml):
 
 ```yaml
 apiVersion: apps/v1
@@ -44,7 +44,7 @@ spec:
 Para desplegarlo, consultar los recursos generados, revisar los logs y ver el detalle completo del Deployment:
 
 ```bash
-kubectl apply -f ../ficheros/nginx-deployment.yaml
+kubectl apply -f ../ficheros/05_deployments/nginx-deployment.yaml
 kubectl get all
 ```
 
@@ -64,7 +64,7 @@ kubectl describe deployments.apps/deployment-nginx
 
 ## 5.2 Despliegue de MediaWiki e historial de revisiones
 
-En [mediawiki-deployment.yaml](../ficheros/mediawiki-deployment.yaml) se define un Deployment para desplegar `mediawiki:1.38.5`:
+En [mediawiki-deployment.yaml](../ficheros/05_deployments/mediawiki-deployment.yaml) se define un Deployment para desplegar `mediawiki:1.38.5`:
 
 ```yaml
 apiVersion: apps/v1
@@ -93,7 +93,7 @@ spec:
 Desplegamos MediaWiki, comprobamos los recursos y accedemos mediante `port-forward` al puerto `8087`:
 
 ```bash
-kubectl apply -f ../ficheros/mediawiki-deployment.yaml
+kubectl apply -f ../ficheros/05_deployments/mediawiki-deployment.yaml
 kubectl get all
 kubectl port-forward deployment.apps/mediawiki 8087:80
 ```
@@ -132,8 +132,8 @@ kubectl rollout undo deployment.apps/<nombre>
 ## Resumen de comandos
 
 ```bash
-kubectl apply -f ../ficheros/nginx-deployment.yaml
-kubectl apply -f ../ficheros/mediawiki-deployment.yaml
+kubectl apply -f ../ficheros/05_deployments/nginx-deployment.yaml
+kubectl apply -f ../ficheros/05_deployments/mediawiki-deployment.yaml
 kubectl get all
 kubectl logs deployments.apps/deployment-nginx
 kubectl describe deployments.apps/deployment-nginx

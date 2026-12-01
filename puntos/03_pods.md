@@ -16,7 +16,7 @@ kubectl delete pod/pod-nginx
 | --- | --- |
 | `kubectl run pod-nginx --image=nginx` | Crea un Pod llamado `pod-nginx` a partir de la imagen `nginx`. |
 | `kubectl delete pod/pod-nginx` | Elimina el Pod `pod-nginx`. |
-| `kubectl apply -f ../ficheros/pod.yaml` | Crea o actualiza recursos definidos en un manifiesto YAML. |
+| `kubectl apply -f ../ficheros/03_pods/pod.yaml` | Crea o actualiza recursos definidos en un manifiesto YAML. |
 
 ![Creación y eliminación imperativa de Pods con kubectl](../img/captura-kubectl-crear_eliminar-iperativa.png)
 
@@ -62,9 +62,9 @@ kubectl port-forward pod/pod-nginx 8087:80
 
 ## 3.2 Trabajando con Pods mediante manifiestos YAML
 
-Además de la creación imperativa, los Pods se definen de forma declarativa en ficheros YAML como [pod.yaml](../ficheros/pod.yaml) o [tarea3-2.yaml](../ficheros/tarea3-2.yaml).
+Además de la creación imperativa, los Pods se definen de forma declarativa en ficheros YAML como [pod.yaml](../ficheros/03_pods/pod.yaml) o [tarea3-2.yaml](../ficheros/03_pods/tarea3-2.yaml).
 
-Ejemplo de manifiesto ([tarea3-2.yaml](../ficheros/tarea3-2.yaml)):
+Ejemplo de manifiesto ([tarea3-2.yaml](../ficheros/03_pods/tarea3-2.yaml)):
 
 ```yaml
 apiVersion: v1
@@ -83,7 +83,7 @@ spec:
 Para aplicar el manifiesto y comprobar el funcionamiento del Pod:
 
 ```bash
-kubectl apply -f ../ficheros/tarea3-2.yaml
+kubectl apply -f ../ficheros/03_pods/tarea3-2.yaml
 kubectl get pods
 kubectl describe pod/pod-kikomola
 ```
@@ -96,7 +96,7 @@ kubectl describe pod/pod-kikomola
 
 ## 3.3 Trabajando con un Pod multicontenedor
 
-Un Pod puede ejecutar varios contenedores que comparten un volumen común (`emptyDir`), como se define en [pod_multicontenedor.yaml](../ficheros/pod_multicontenedor.yaml) y [tarea3-3.yaml](../ficheros/tarea3-3.yaml):
+Un Pod puede ejecutar varios contenedores que comparten un volumen común (`emptyDir`), como se define en [pod_multicontenedor.yaml](../ficheros/03_pods/pod_multicontenedor.yaml) y [tarea3-3.yaml](../ficheros/03_pods/tarea3-3.yaml):
 
 ```yaml
 apiVersion: v1
@@ -129,7 +129,7 @@ spec:
 Para desplegarlo y acceder a un contenedor concreto con `-c`:
 
 ```bash
-kubectl apply -f ../ficheros/pod_multicontenedor.yaml
+kubectl apply -f ../ficheros/03_pods/pod_multicontenedor.yaml
 kubectl exec pod/pod-multicontenedor -c contenedor1 -it -- /bin/bash
 ```
 
@@ -145,7 +145,7 @@ kubectl exec pod/pod-multicontenedor -c contenedor1 -it -- /bin/bash
 
 ```bash
 kubectl run pod-nginx --image=nginx
-kubectl apply -f ../ficheros/pod.yaml
+kubectl apply -f ../ficheros/03_pods/pod.yaml
 kubectl get pods
 kubectl describe pod/pod-nginx
 kubectl logs pod/pod-nginx

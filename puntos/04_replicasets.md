@@ -4,7 +4,7 @@ Un **ReplicaSet** garantiza que un número determinado de réplicas idénticas d
 
 ## 4.1 Definición y funcionamiento de un ReplicaSet
 
-Ejemplo de manifiesto en [nginx-rs.yaml.original](../ficheros/nginx-rs.yaml.original):
+Ejemplo de manifiesto en [nginx-rs.yaml.original](../ficheros/04_replicasets/nginx-rs.yaml.original):
 
 ```yaml
 apiVersion: apps/v1
@@ -35,7 +35,7 @@ spec:
 Para desplegar el ReplicaSet, comprobar los recursos y redirigir el puerto hacia uno de sus Pods:
 
 ```bash
-kubectl apply -f ../ficheros/nginx-rs.yaml
+kubectl apply -f ../ficheros/04_replicasets/nginx-rs.yaml
 kubectl get all
 kubectl port-forward pod/replicaset-nginx-mw9jj 8087:80
 ```
@@ -61,7 +61,7 @@ kubectl get all
 
 ## 4.2 Práctica: ReplicaSet personalizado y escalado
 
-En [tarea4.yaml](../ficheros/tarea4.yaml) se define el ReplicaSet `replicaset-kikomola` con 3 réplicas de la imagen `iesgn/test_web:latest`:
+En [tarea4.yaml](../ficheros/04_replicasets/tarea4.yaml) se define el ReplicaSet `replicaset-kikomola` con 3 réplicas de la imagen `iesgn/test_web:latest`:
 
 ```yaml
 apiVersion: apps/v1
@@ -86,7 +86,7 @@ spec:
 Desplegamos el manifiesto y comprobamos que se crean los 3 Pods:
 
 ```bash
-kubectl apply -f ../ficheros/tarea4.yaml
+kubectl apply -f ../ficheros/04_replicasets/tarea4.yaml
 kubectl get all
 ```
 
@@ -125,7 +125,7 @@ kubectl get all
 ## Resumen de comandos
 
 ```bash
-kubectl apply -f ../ficheros/tarea4.yaml
+kubectl apply -f ../ficheros/04_replicasets/tarea4.yaml
 kubectl get all
 kubectl describe replicasets.apps/replicaset-nginx
 kubectl port-forward pod/replicaset-kikomola-bq6js 8087:80
