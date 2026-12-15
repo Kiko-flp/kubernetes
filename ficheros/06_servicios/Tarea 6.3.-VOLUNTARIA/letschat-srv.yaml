@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: letschat
+  labels:
+    app: letschat
+    tier: frontend
+spec:
+  type: 
+  ports: 
+  - port: 
+    targetPort:  
+  selector:
+    app: letschat
+    tier: frontend

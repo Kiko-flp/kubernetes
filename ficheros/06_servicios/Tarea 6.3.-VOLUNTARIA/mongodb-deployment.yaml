@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongodb
+  labels:
+    app: mongodb
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongodb
+      tier: backend
+  template:
+    metadata:
+      labels:
+        app: mongodb
+        tier: backend
+    spec:
+      containers:
+        - name: contenedor-mongodb
+          image: mongo:4
+          ports:
+            - name: mongo-server
+              containerPort: 27017

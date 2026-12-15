@@ -129,15 +129,60 @@ kubectl rollout undo deployment.apps/<nombre>
 | `kubectl rollout history deployment.apps/<nombre>` | Muestra el historial de revisiones y sus anotaciones `CHANGE-CAUSE`. |
 | `kubectl rollout undo deployment.apps/<nombre>` | Revierte el Deployment a la revisión anterior. |
 
+## 5.4 Actualización de un Deployment
+
+Para actualizar la versión de la aplicación desplegada (por ejemplo, `mediawiki` a una nueva etiqueta de imagen), modificamos la imagen del contenedor y registramos el cambio en `change-cause`:
+
+```bash
+kubectl set image deployment.apps/mediawiki contenedor-mediawiki=mediawiki:1.39 --record
+kubectl annotate deployment.apps/mediawiki kubernetes.io/change-cause="Actualización a MediaWiki 1.39"
+kubectl rollout status deployment.apps/mediawiki
+```
+
+![Actualización de MediaWiki a nueva versión](../img/captura-deployment-mediawiki-nueva-version.png)
+
+## 5.5 Volver a versión anterior
+
+Si la nueva versión presenta algún problema o queremos deshacer el despliegue, consultamos el historial y revertimos a la revisión anterior con `rollout undo`:
+
+```bash
+kubectl rollout history deployment.apps/mediawiki
+kubectl rollout undo deployment.apps/mediawiki
+# O indicando una revisión concreta:
+kubectl rollout undo --to-revision=1 deployment.apps/mediawiki
+```
+
+![Reversión de Deployment a una versión anterior](../img/captura-deployment-revertir-version.png)
+
+## 5.6 Tarea despliegue Guestbook
+
+En esta tarea se despliegan dos Deployments independientes (`redis` y `guestbook` con 3 réplicas) definidos en [`redis-deployment.yaml`](../ficheros/05_deployments/redis-deployment.yaml) y [`guestbook-deployment.yaml`](../ficheros/05_deployments/guestbook-deployment.yaml):
+
+```bash
+kubectl apply -f ../ficheros/05_deployments/redis-deployment.yaml
+kubectl apply -f ../ficheros/05_deployments/guestbook-deployment.yaml
+kubectl get deployments,pods
+```
+
+![Despliegue de los Deployments Guestbook y Redis](../img/captura-deployment-guestbook.png)
+
+> **Nota:** En este punto únicamente se crean los Deployments y sus Pods; sin definir los **Services** (`ClusterIP` / `NodePort`) correspondientes, los contenedores no pueden comunicarse entre sí ni resolver nombres por DNS, pudiendo aparecer errores de conexión o reinicios (`CrashLoopBackOff` / `ImagePullBackOff` si falla la resolución). La conectividad completa se resuelve en el [apartado de Servicios](06_servicios.md).
+
+![Error en el despliegue sin conectividad de servicios](../img/captura-deployment-back-off.png)
+
 ## Resumen de comandos
 
 ```bash
 kubectl apply -f ../ficheros/05_deployments/nginx-deployment.yaml
 kubectl apply -f ../ficheros/05_deployments/mediawiki-deployment.yaml
+kubectl apply -f ../ficheros/05_deployments/redis-deployment.yaml
+kubectl apply -f ../ficheros/05_deployments/guestbook-deployment.yaml
 kubectl get all
 kubectl logs deployments.apps/deployment-nginx
 kubectl describe deployments.apps/deployment-nginx
 kubectl port-forward deployment.apps/mediawiki 8087:80
 kubectl annotate deployments.apps/mediawiki kubernetes.io/change-cause="Primer despliegue. Desplegamos 1.38.5"
 kubectl rollout history deployment.apps/mediawiki
+kubectl rollout undo --to-revision=1 deployment.apps/mediawiki
+kubectl delete --all all
 ```
