@@ -48,3 +48,15 @@ kubectl get pods
 ### Licencia
 
 Este proyecto se distribuye bajo la licencia **GNU General Public License v3.0 (GPL-3.0)**. Consulta el archivo [LICENSE](LICENSE) para más detalles.
+
+### Esquema de infraestructura y servicios
+
+**Leyenda:** 🟣 Importante · 🟠 Acceso externo (`NodePort` / `Ingress`) · 🔵 Aislamiento interno (`ClusterIP`)
+
+```text
+Clúster Kubernetes (Minikube)
+└── 🟣 Plano de control y nodos (kubectl)
+    ├── Workloads                                      -> Pods, ReplicaSets y Deployments (nginx, mediawiki, redis, guestbook)
+    ├── 🟠 Exposición externa (NodePort / Ingress)     -> Acceso HTTP/HTTPS a frontend y aplicaciones
+    └── 🔵 Servicios internos (ClusterIP + DNS)        -> Comunicación privada entre frontend y BBDD (MariaDB / Redis / MongoDB)
+```
