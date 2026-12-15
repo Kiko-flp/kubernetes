@@ -2,6 +2,29 @@
 
 ## Kubernetes
 
+> Prácticas y documentación de despliegue de cargas en **Kubernetes** con **Minikube** y `kubectl` (Pods, ReplicaSets y Deployments).
+
+### Prerrequisitos
+
+- `minikube` y `kubectl` instalados en el entorno de pruebas.
+- Driver de virtualización o contenedores operativo (`docker`, `kvm2` o `virtualbox`).
+
+### Estructura del repositorio
+
+```text
+kubernetes/
+├── .github/workflows/ci.yml   # Validación automática de estructura y secretos
+├── .gitignore                 # Exclusión de archivos temporales y sensibles
+├── LICENSE                    # Licencia GNU General Public License v3.0 (GPL-3.0)
+├── README.md                  # Índice general y guía rápida
+├── ficheros/                  # Manifiestos YAML por módulo y documentación de apoyo
+│   ├── 03_pods/
+│   ├── 04_replicasets/
+│   ├── 05_deployments/
+│   └── documentacion/
+└── puntos/                    # Apuntes y guías paso a paso (01 a 05)
+```
+
 ### Índice de contenido
 
 1. [Introducción](puntos/01_introduccion.md)
@@ -9,3 +32,16 @@
 3. [Pods](puntos/03_pods.md)
 4. [ReplicaSets](puntos/04_replicasets.md)
 5. [Deployments](puntos/05_deployments.md)
+
+### Uso rápido
+
+```bash
+# Iniciar clúster local y aplicar un manifiesto de ejemplo
+minikube start
+kubectl apply -f ficheros/03_pods/pod.yaml
+kubectl get pods
+```
+
+### Licencia
+
+Este proyecto se distribuye bajo la licencia **GNU General Public License v3.0 (GPL-3.0)**. Consulta el archivo [LICENSE](LICENSE) para más detalles.
