@@ -29,6 +29,9 @@ Clúster Kubernetes (Minikube)
 4. [ReplicaSets](puntos/04_replicasets.md)
 5. [Deployments](puntos/05_deployments.md)
 6. [Servicios e Ingress](puntos/06_servicios.md)
+7. [Despliegue de la aplicación Temperaturas](puntos/07_despliegue.md)
+8. [Despliegue de aplicaciones con Helm](puntos/08_helm.md)
+9. [Resolución de problemas en Minikube (Docker y nftables)](puntos/09_resolucion_problemas.md)
 
 ### Uso rápido
 
